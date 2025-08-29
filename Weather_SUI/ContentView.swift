@@ -8,15 +8,17 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var isNight = false
+    
     var body: some View {
         ZStack {
-            BackgroundView(topColor: .blue, bottomColor: .lightBlue)
+            BackgroundView(isNight: isNight)
             
             VStack {
                 CityTextView(cityName: "Cupertino, CA")
                 
                 MainWeatherStatusView(
-                    imageName: "cloud.sun.fill",
+                    imageName: isNight ? "moon.fill" : "cloud.sun.fill",
                     temperature: 76
                 )
                 
@@ -61,7 +63,7 @@ struct ContentView: View {
                 Spacer()
                 
                 Button {
-                    print("tapped")
+                    isNight.toggle()
                 } label: {
                     WeatherButton(
                         title: "Change Day Time",
@@ -105,18 +107,20 @@ struct WeatherDayView: View {
 }
 
 struct BackgroundView: View {
-    var topColor: Color
-    var bottomColor: Color
+    var isNight: Bool
     
     var body: some View {
         LinearGradient(
             gradient: Gradient(
-                colors: [topColor, bottomColor]
+                colors: [
+                    isNight ?  .black : .blue,
+                    isNight ? .gray : .lightBlue
+                ]
             ),
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
-        .edgesIgnoringSafeArea(.all)
+        .ignoresSafeArea()
     }
 }
 
